@@ -3,7 +3,9 @@ const MENU_ID = "reveal-password-toggle";
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: MENU_ID,
-    title: "Reveal / Hide Password",
+    // Starts with "V" so that pressing V in the open menu selects it.
+    // Chrome does not let extensions set a real access key (the & mnemonic).
+    title: "View / Hide Password",
     contexts: ["editable"]
   });
 });
